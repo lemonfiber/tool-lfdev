@@ -18,7 +18,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   spec-drift:
-    uses: lemonfiber/spec/.github/workflows/upstream-drift.yml@da0ccda7cc1eef01018b2ed1a24def27e7eed9ba # v1.0.186
+    uses: lemonfiber/spec/.github/workflows/upstream-drift.yml@56183f9918df924c5134e8f8443ac7f3f55e88a2 # v1.0.187
     with:
       lock: "vendored"
       upstream: "spec"
