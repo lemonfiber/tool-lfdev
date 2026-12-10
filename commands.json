@@ -42,10 +42,6 @@
       "purpose": "report what the specification does not say, as a pull request"
     },
     {
-      "name": "doc",
-      "purpose": "the repository and file a page on the sites is rendered from"
-    },
-    {
       "name": "next",
       "purpose": "goals nobody has claimed, to pick up"
     }
