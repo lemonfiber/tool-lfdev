@@ -99,7 +99,7 @@ RULES = (
 # `PASSED` is in here, and leaving it out was a bug. Everything absent took the
 # default rank, which is `WAITING`'s — so a success and a run still going tied,
 # and a tie is decided by whichever the forge happened to list first. A re-run
-# then reads as the old pass: `lemonfiber-companion#123` reported twenty of
+# then reads as the old pass: `lemonfiber-native#123` reported twenty of
 # twenty satisfied while `mutation testing` was `in_progress` on the head commit,
 # and this script contradicted a `BLOCKED` merge box on the strength of it.
 #
@@ -542,7 +542,7 @@ def _reported(repo: str, number: int) -> dict[str, str]:
 
     Read from the commit rather than from `gh pr checks`. They are not the same
     answer: `gh pr checks` reads a rollup that lags, and on
-    `lemonfiber-companion#123` it reported `mutation testing` as the success of a
+    `lemonfiber-native#123` it reported `mutation testing` as the success of a
     previous run while the commit carried one still in progress — so this script
     called twenty of twenty satisfied and contradicted a `BLOCKED` merge box.
     Branch protection is evaluated against the commit, so the commit is what this
@@ -597,7 +597,7 @@ def _conclusions(repo: str, branch: str, sha: str) -> list[str]:
     all means a `startup_failure` from two pushes ago answers for a commit whose
     runs are queued and fine, which is the same mistake `no_open_codeql_alert.py`
     was making about analyses: the ref keeps answering after the commit it
-    describes has been replaced. `lemonfiber-companion#121` was told to push
+    describes has been replaced. `lemonfiber-native#121` was told to push
     again on the strength of a run belonging to a commit it had already replaced.
 
     Only asked when nothing reported, because that is the only case it answers.
