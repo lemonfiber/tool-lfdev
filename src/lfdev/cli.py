@@ -17,7 +17,6 @@ from lfdev import (
     checks,
     claim,
     decide,
-    doc,
     doctor,
     forge,
     goals,
@@ -77,8 +76,6 @@ def parser() -> argparse.ArgumentParser:
     silent.add_argument("--title", required=True)
     silent.add_argument("--amends", required=True, metavar="feature-or-page", help="the one that is silent")
     silent.add_argument("--missing", required=True, help="what it does not say")
-    page = commands.add_parser("doc", help="the repository and file a page on the sites is rendered from")
-    page.add_argument("url")
     pick = commands.add_parser("next", help="goals nobody has claimed, to pick up")
     for name in ("version", "area", "repo"):
         pick.add_argument(f"--{name}")
@@ -177,8 +174,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _as_person(lambda auth: _on_board(auth, claim.claim, args.ident))
     if args.command in ("propose", "gap"):
         return _as_person(lambda auth: _on_board(auth, proposal.propose, _asked(args)))
-    if args.command == "doc":
-        return _as_person(lambda auth: doc.doc(args.url, snapshot.fetch, lambda path: forge.get(path, auth)))
     if args.command == "goals":
         asked = goals.Asked(args.version, args.add, args.remove)
         return _as_person(
