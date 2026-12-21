@@ -31,8 +31,3 @@ ignore = [
     # mistakes that still run.
     "E501",
 ]
-
-[format]
-# The CodeQL gate is a copy of `spec`'s, held byte for byte to it by the
-# shared-files check, so the formatter leaves it as `spec` wrote it.
-exclude = ["scripts/no_open_codeql_alert.py"]
