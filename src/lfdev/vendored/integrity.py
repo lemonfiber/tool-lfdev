@@ -24,6 +24,7 @@ import tomllib
 
 import manifest_repos
 import metafm
+import shares
 from catalogue import FEATURES_README
 from catalogue import areas as area_names
 from patterns import ADR_CITE, ADR_FILE, REQ_DEF
@@ -511,6 +512,10 @@ def check_manifest_repos():
     faults = []
     for manifest in manifests:
         data = tomllib.loads(manifest.read_text(encoding="utf-8"))
+        wrong = shares.faults(data)
+        if wrong:
+            faults += [f"{manifest.relative_to(ROOT)}: {said}" for said in wrong]
+            continue
         faults += [
             f"{manifest.relative_to(ROOT)}: {said}, which is not a repository in {REGISTRY}"
             for said, name in repositories_named(data)
@@ -549,13 +554,17 @@ def registered(wanted):
 def repositories_named(data):
     """Every repository one manifest names, said the way that manifest says it.
 
-    Three keys rather than two: a pin is keyed by repository as well, and `0.1.0`
+    Every key that holds one, `pins` too: a pin is keyed by repository as well, and `0.1.0`
     had the short name in both places. A pin that names nothing records which commit
     of no repository the release carried.
     """
     for field in ("repos", "satisfied_in"):
         for name in data.get(field, []):
             yield f"{field} names {name!r}", name
+
+    for goal, names in shares.of(data).items():
+        for name in names:
+            yield f"shares names {name!r} for {goal}", name
 
     for name in data.get("pins", {}):
         yield f"pins {name!r}", name
